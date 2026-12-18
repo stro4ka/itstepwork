@@ -126,3 +126,14 @@ $('#newest').innerHTML = PRODUCTS.filter(p => p.new).slice(0, 4).map(card).join(
 renderCatalog(); renderCart();
 const io = new IntersectionObserver(es => es.forEach(x => x.isIntersecting && (x.target.classList.add('vis'), io.unobserve(x.target))), { threshold: .08 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Тема: світла / темна
+const themeBtn = $('#themeBtn');
+const syncThemeIcon = () => { themeBtn.textContent = document.documentElement.dataset.theme === 'dark' ? '☀' : '☾'; };
+themeBtn.onclick = () => {
+  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('district_theme', t); } catch (e) {}
+  syncThemeIcon();
+};
+syncThemeIcon();

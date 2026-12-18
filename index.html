@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DISTRICT — Streetwear</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('district_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,6 +17,7 @@
     <a href="#about">Про нас</a>
   </nav>
   <div class="icons">
+    <button id="themeBtn" aria-label="Змінити тему" title="Темна / світла тема">☾</button>
     <button id="searchBtn" aria-label="Пошук">⌕</button>
     <button id="cartBtn" aria-label="Кошик">🛍<span id="cartCount">0</span></button>
     <button id="burger" aria-label="Меню">☰</button>
